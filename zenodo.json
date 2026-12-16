@@ -1,0 +1,34 @@
+{
+  "title": "Analysis code for: Is the excess mortality of critically ill patients with cancer attributable to acute kidney injury? A matched cohort study with a comparison group without acute kidney injury",
+  "upload_type": "software",
+  "description": "<p>SQL queries and R scripts for the retrospective cohort study \"Is the excess mortality of critically ill patients with cancer attributable to acute kidney injury? A matched cohort study with a comparison group without acute kidney injury\", using the MIMIC-IV (v3.1) and eICU Collaborative Research Database (eICU-CRD, v2.0) databases.</p><p>The archive contains: (1) SQL queries defining the cohorts (patients with acute kidney injury and patients without), baseline variables, KDIGO series, daily stage, outcomes, etiology and therapy flags; (2) R scripts that classify acute kidney injury trajectories, perform propensity-score matching and run the analyses, including the comparison with patients without acute kidney injury; (3) a reproduction script that regenerates and checks the main MIMIC-IV results; (4) the eICU-CRD cohort queries and scripts; and (5) aggregate result tables.</p><p>No patient-level data are included. MIMIC-IV and eICU-CRD are available to credentialed users through PhysioNet under a data use agreement.</p>",
+  "creators": [
+    {
+      "name": "Wu, Youping",
+      "affiliation": "China Three Gorges University",
+      "orcid": "0009-0009-5146-5661"
+    },
+    {
+      "name": "Xu, Jie",
+      "orcid": "0000-0002-2441-1221"
+    }
+  ],
+  "keywords": [
+    "acute kidney injury",
+    "cancer",
+    "critical care",
+    "MIMIC-IV",
+    "eICU-CRD",
+    "matched cohort",
+    "propensity score",
+    "KDIGO"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Wuyp-jk/aki-cancer-trajectories",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

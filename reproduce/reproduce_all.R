@@ -2,11 +2,25 @@
 # reproduce_all.R  (v8:主分析校正集改为 B = 9 个匹配协变量 + 入院类型/ICU 类型/入院科室/年份段)
 # 基于 reproduce_all.R (v4:效应量为风险比 RR 与风险差 RD)。预期值已更新为 v8 稿子的数字(主校正集 B);
 # 全部检查项应为 OK。结果表见 reproduce_output/ 及 v7_*.csv。
-# Trajectories of acute kidney injury and 90-day mortality in critically ill
-# patients with and without cancer (MIMIC-IV v3.1)
+# Is the excess mortality of critically ill patients with cancer attributable to
+# acute kidney injury? A matched cohort study with a comparison group without
+# acute kidney injury (MIMIC-IV v3.1)
 #
-# 复现稿子(v8)中的 Table 1–7、补充图 S1、补充表 S1–S5 的数字、AUC,
+# 复现稿子(v8)中 MIMIC-IV 的癌症 vs 非癌症(AKI 患者)结果、AUC,
 # 以及 RRT / 安宁疗护 / 去肾脏成分 SOFA 的核查。
+#
+# 脚本内部的表号(检查项名称里的 Table 1–7、S1)沿用早期稿件的编号,与现稿对应如下:
+#   脚本 Table 1(各轨迹类事件数)、Table 3(匹配队列轨迹分布)  -> 现稿 Table 2、Table S12
+#   脚本 Table 2(9 个匹配协变量的 SMD)                        -> 现稿 Table S11
+#   脚本 Table 4(按轨迹的 RR/RD 与交互检验)                    -> 现稿 Table 4
+#   脚本 Table 6(峰值分期×轨迹,肿瘤患者的肾脏结局)            -> 现稿 Table 3
+#   脚本 补充表 S1(合并匹配样本)                               -> 现稿 Table S1
+#   脚本 补充图 S1(加回早期出 ICU 类)                           -> 现稿 Table S2
+#   脚本 Table 5(按肿瘤类型)                                   -> 现稿 Table S13
+#   脚本 Table 7(肾脏结局)                                     -> 现稿 Table S14
+#   第 15 节(三个校正集、E 值、新增协变量平衡)                  -> 现稿 Table S3–S5
+# 本脚本不覆盖:eICU-CRD(见 README_eicu.md)、性别交互(Table S15)、
+# 无 AKI 对照与病因/治疗标志(Table S16–S18,见 R/16_noaki_interaction_etiology.R)。
 #
 # 每个检查项都带状态标记:
 #   [R]  2026-10-23 已在最终版数据上完全复现(Table 1、2、3 与 RRT 核查,沿用旧版)
